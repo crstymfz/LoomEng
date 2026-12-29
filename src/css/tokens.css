@@ -1,0 +1,154 @@
+/* =========================================================================
+   LoomEng · Sistema de diseño
+   Azul (base) + morado (interacción) + amarillo (progreso y recompensa)
+   Modo oscuro suave por defecto · modo claro blanco · modo enfoque
+   ========================================================================= */
+
+/* ---------- 1. Tokens de diseño ---------- */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0B1120;
+  --bg-deep: #080D18;
+  --surface: #162033;
+  --surface-2: #111A2C;
+  --surface-3: #1D2A43;
+  --surface-4: #263755;
+
+  --text: #F5F8FD;
+  --text-soft: #C8D4E6;
+  --muted: #A3B1C4;
+  --muted-strong: #B6C2D4;
+
+  --blue: #3B82F6;
+  --blue-soft: #93C5FD;
+  --indigo: #7C3AED;
+  --lavender: #A78BFA;
+  --purple-ink: #C4B5FD;
+  --lavender-soft: #EDE9FE;
+  --amber: #F59E0B;
+  --yellow: #FACC15;
+  --cream: #FEF3C7;
+
+  --success: #34D399;
+  --success-bg: rgba(52, 211, 153, 0.12);
+  --danger: #FB7185;
+  --danger-bg: rgba(251, 113, 133, 0.12);
+  --info-bg: rgba(59, 130, 246, 0.13);
+  --purple-bg: rgba(124, 58, 237, 0.16);
+  --yellow-bg: rgba(250, 204, 21, 0.12);
+
+  --border: rgba(147, 197, 253, 0.14);
+  --border-strong: rgba(167, 139, 250, 0.34);
+  --border-blue: rgba(59, 130, 246, 0.34);
+
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.16);
+  --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.26);
+  --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.34);
+
+  --on-accent: #0B1120;
+  --selection: rgba(167, 139, 250, 0.35);
+  --scrim: rgba(4, 8, 18, 0.68);
+  --header-bg: rgba(11, 17, 32, 0.86);
+
+  /* Palabras en inglés: color y resaltado con contraste garantizado en ambos temas. */
+  --word-accent: #BFDBFE;
+  --word-bg: rgba(147, 197, 253, 0.14);
+  --word-border: rgba(147, 197, 253, 0.34);
+  --on-lavender: #140B2B;
+  --on-success: #052E24;
+  --on-danger: #3F0712;
+
+  /* Botones de acción: se mantienen legibles al cambiar de tema. */
+  --cta-from: #FACC15;
+  --cta-to: #F59E0B;
+  --on-cta: #172033;
+  --action-blue: #2563EB;
+  --brand-from: #FACC15;
+  --brand-to: #F59E0B;
+  --brand-ink: #0B1120;
+  --brand-accent-text: #FACC15;
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --line-height: 1.65;
+  --transition: 200ms ease;
+
+  --header-h: 74px;
+  --content-max: 1120px;
+  --sidebar-w: 282px;
+  --page-top: 42px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Fondo blanco real: sin crema, sin amarillo y con superficies frías neutras. */
+  --bg: #FFFFFF;
+  --bg-deep: #F4F7FB;
+  --surface: #FFFFFF;
+  --surface-2: #F8FAFC;
+  --surface-3: #F1F5F9;
+  --surface-4: #DCE5F0;
+
+  --text: #0F172A;
+  --text-soft: #334155;
+  --muted: #4B586B;
+  --muted-strong: #3F4C61;
+
+  --blue: #2563EB;
+  --blue-soft: #1D4ED8;
+  --indigo: #6D28D9;
+  --lavender: #7C3AED;
+  --purple-ink: #5B21B6;
+  --lavender-soft: #EDE9FE;
+  --amber: #9C4307;
+  --yellow: #CA8A04;
+  --cream: #FEF3C7;
+
+  --success: #047857;
+  --success-bg: rgba(4, 120, 87, 0.1);
+  --danger: #BE123C;
+  --danger-bg: rgba(190, 18, 60, 0.09);
+  --info-bg: rgba(37, 99, 235, 0.09);
+  --purple-bg: rgba(109, 40, 217, 0.09);
+  --yellow-bg: rgba(202, 138, 4, 0.11);
+
+  --border: rgba(30, 41, 59, 0.13);
+  --border-strong: rgba(109, 40, 217, 0.3);
+  --border-blue: rgba(37, 99, 235, 0.3);
+
+  --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 16px 40px rgba(15, 23, 42, 0.09);
+  --shadow-lg: 0 28px 70px rgba(15, 23, 42, 0.12);
+
+  --on-accent: #FFFFFF;
+  --selection: rgba(109, 40, 217, 0.22);
+  --scrim: rgba(15, 23, 42, 0.45);
+  --header-bg: rgba(255, 255, 255, 0.94);
+
+  /* Azul profundo sobre blanco: contraste alto para vocabulario y frases en inglés. */
+  --word-accent: #1D4ED8;
+  --word-bg: rgba(37, 99, 235, 0.08);
+  --word-border: rgba(29, 78, 216, 0.24);
+  --on-lavender: #FFFFFF;
+  --on-success: #FFFFFF;
+  --on-danger: #FFFFFF;
+
+  --cta-from: #FACC15;
+  --cta-to: #F59E0B;
+  --on-cta: #172033;
+  --action-blue: #2563EB;
+  --brand-from: #FACC15;
+  --brand-to: #F59E0B;
+  --brand-ink: #0B1120;
+  --brand-accent-text: #B45309;
+
+  --page-top: 42px;
+}

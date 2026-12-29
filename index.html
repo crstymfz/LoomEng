@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark" data-focus="false">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LoomEng: ruta de inglés A1–C1 con lecciones cortas, audio, práctica guiada, escritura y una guía de canciones para aprender por nivel y estructura.">
+  <meta name="theme-color" content="#0B1120">
+  <title>LoomEng · Inglés A1–C1</title>
+  <!-- Favicon SVG local: mismo símbolo que la marca de la cabecera. -->
+  <link rel="icon" href="src/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="src/css/tokens.css">
+  <link rel="stylesheet" href="src/css/base.css">
+  <link rel="stylesheet" href="src/css/layout.css">
+  <link rel="stylesheet" href="src/css/components.css">
+  <link rel="stylesheet" href="src/css/lesson.css">
+  <link rel="stylesheet" href="src/css/features.css">
+  <link rel="stylesheet" href="src/css/reference.css">
+  <link rel="stylesheet" href="src/css/responsive.css">
+  <!-- Aplica el tema guardado antes del primer pintado para evitar destellos. -->
+  <script>
+    try {
+      var saved = JSON.parse(localStorage.getItem('loomeng.v1') || localStorage.getItem('linguaflow.v1') || 'null');
+      if (saved && (saved.theme === 'light' || saved.theme === 'dark')) {
+        document.documentElement.dataset.theme = saved.theme;
+      }
+      if (saved && saved.focus === true) {
+        document.documentElement.dataset.focus = 'true';
+      }
+    } catch (error) {
+      /* Si localStorage no está disponible, se usa el tema oscuro por defecto. */
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-inner">
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button"
+                aria-label="Abrir menú de navegación" aria-controls="sidebar" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+        </button>
+
+        <a class="brand" href="#/home" aria-label="LoomEng, inglés A1–C1, ir al inicio">
+          <img class="brand-mark" src="src/assets/logo-mark.svg" alt="" width="44" height="44">
+          <span class="brand-copy">
+            <strong class="brand-word"><span>Loom</span><span class="brand-word-eng">Eng</span></strong>
+            <small>Inglés A1–C1</small>
+          </span>
+        </a>
+
+        <div class="search-shell" id="searchShell">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="globalSearch" class="search-input" type="search"
+                 placeholder="Buscar lección, tema, verbo, recurso o canción…"
+                 autocomplete="off" spellcheck="false"
+                 role="combobox" aria-autocomplete="list"
+                 aria-expanded="false" aria-controls="searchResults"
+                 aria-label="Buscar en el currículo y la biblioteca">
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          <div class="search-results" id="searchResults" role="listbox" aria-label="Resultados de búsqueda" hidden></div>
+        </div>
+
+        <div class="header-actions">
+          <details class="popover voice-popover" id="voicePopover">
+            <summary class="icon-btn" aria-label="Ajustes de voz y velocidad" title="Ajustes de voz">
+              <span aria-hidden="true">🔊</span>
+            </summary>
+            <div class="popover-panel">
+              <p class="popover-title">Voz de práctica</p>
+              <label class="field-label" for="voiceSelectHeader">Voz en inglés</label>
+              <select id="voiceSelectHeader" class="select" data-voice-select>
+                <option value="">Voz del sistema</option>
+              </select>
+              <fieldset class="rate-field">
+                <legend>Velocidad</legend>
+                <div class="segmented" role="group" aria-label="Velocidad de lectura">
+                  <button class="rate-btn is-active" type="button" data-rate="1" aria-pressed="true">1.0x</button>
+                  <button class="rate-btn" type="button" data-rate="0.75" aria-pressed="false">0.75x</button>
+                </div>
+              </fieldset>
+              <p class="helper-text">La velocidad pausada ayuda a escuchar terminaciones y contracciones.</p>
+            </div>
+          </details>
+
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Cambiar a modo claro" title="Cambiar tema">
+            <span id="themeIcon" aria-hidden="true">☀️</span>
+          </button>
+
+          <button class="btn btn-ghost focus-toggle" id="focusToggle" type="button"
+                  aria-pressed="false" title="Modo Enfoque: oculta la barra lateral">
+            <span aria-hidden="true">◎</span>
+            <span class="focus-label">Enfoque</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <aside class="sidebar" id="sidebar" aria-label="Navegación y progreso"></aside>
+      <button class="sidebar-scrim" id="sidebarScrim" type="button" aria-label="Cerrar menú" tabindex="-1" hidden></button>
+      <main id="main-content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="sr-only" id="liveRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript-note">
+      LoomEng necesita JavaScript para mostrar las lecciones y guardar tu progreso.
+    </div>
+  </noscript>
+
+  <script src="src/data/helpers.js" defer></script>
+  <script src="src/data/levels/a1.js" defer></script>
+  <script src="src/data/levels/a2.js" defer></script>
+  <script src="src/data/levels/b1.js" defer></script>
+  <script src="src/data/levels/b2.js" defer></script>
+  <script src="src/data/levels/c1.js" defer></script>
+  <script src="src/data/curriculum.js" defer></script>
+  <script src="src/data/tenses.js" defer></script>
+  <script src="src/data/verbs.js" defer></script>
+  <script src="src/data/resources.js" defer></script>
+  <script src="src/data/songs.js" defer></script>
+  <script src="src/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="loomengLogoTitle">
+  <title id="loomengLogoTitle">LoomEng</title>
+  <defs>
+    <clipPath id="loomengLogoClip">
+      <rect width="64" height="64" rx="15"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#loomengLogoClip)">
+    <rect width="64" height="64" fill="#FACC15"/>
+    <path d="M64 26V49c0 8.284-6.716 15-15 15H11Z" fill="#F59E0B"/>
+    <path d="M22 17v22c0 5.523 4.477 10 10 10h9" fill="none" stroke="#0B1120" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M43 11.5c1.05 6.3 2.7 7.95 9 9-6.3 1.05-7.95 2.7-9 9-1.05-6.3-2.7-7.95-9-9 6.3-1.05 7.95-2.7 9-9Z" fill="#0B1120"/>
+  </g>
+</svg>

@@ -1,0 +1,278 @@
+/* ---------- 13. Tarjetas de repaso ---------- */
+.flash-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.flash-toolbar-info { color: var(--muted); font-size: 0.82rem; }
+.flash-toolbar-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+
+.flashcard-stage { max-width: 680px; margin: 0 auto; perspective: 1400px; }
+
+.flashcard {
+  position: relative;
+  width: 100%;
+  min-height: 330px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1400px;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  min-height: 330px;
+  transform-style: preserve-3d;
+  transition: transform 420ms ease;
+}
+
+.flashcard.is-flipped .flashcard-inner { transform: rotateY(180deg); }
+
+.flash-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(300px 180px at 50% 0%, rgba(124, 58, 237, 0.16), transparent 72%),
+    linear-gradient(145deg, var(--surface), var(--surface-2));
+  box-shadow: var(--shadow-md);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  text-align: center;
+}
+
+.flash-face.back {
+  transform: rotateY(180deg);
+  background:
+    radial-gradient(300px 180px at 50% 0%, rgba(250, 204, 21, 0.12), transparent 72%),
+    linear-gradient(145deg, var(--surface), var(--surface-2));
+}
+
+.flash-label {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.flash-word { margin: 0; color: var(--word-accent); font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 800; letter-spacing: 0.01em; line-height: 1.25; }
+.flash-ipa { margin-top: 5px; color: var(--muted); font-size: 0.9rem; }
+.flash-say { margin-top: 7px; color: var(--amber); font-size: 0.84rem; font-weight: 650; }
+.flash-hint { margin-top: 20px; color: var(--muted); font-size: 0.76rem; }
+.flash-meaning { margin: 8px 0 0; color: var(--text); font-size: 1.35rem; font-weight: 700; }
+.flash-example { max-width: 500px; margin: 12px 0 0; color: var(--muted-strong); font-size: 0.88rem; font-style: italic; }
+.flash-example-es { max-width: 500px; margin: 3px 0 0; color: var(--muted); font-size: 0.8rem; }
+.flash-audio { margin-top: 15px; }
+
+.flash-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.flash-controls .icon-btn { border-color: var(--border); background: var(--surface-2); }
+.flash-index { min-width: 88px; color: var(--muted); font-size: 0.8rem; text-align: center; font-variant-numeric: tabular-nums; }
+
+.flash-tip {
+  max-width: 680px;
+  margin: 14px auto 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.flash-remove {
+  display: block;
+  margin: 12px auto 0;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--transition), background var(--transition);
+}
+
+.flash-remove:hover { background: var(--danger-bg); }
+
+.flash-remove:hover { color: var(--danger); }
+
+/* ---------- 14. Progreso ---------- */
+.progress-hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: clamp(24px, 3.8vw, 34px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(340px 200px at 100% 0%, rgba(250, 204, 21, 0.1), transparent 72%),
+    linear-gradient(135deg, var(--surface), var(--surface-2));
+  margin-bottom: 16px;
+}
+
+.progress-ring-large { width: clamp(130px, 18vw, 180px); }
+
+.progress-hero h1 { font-size: clamp(1.55rem, 2.6vw, 2.2rem); margin-bottom: 4px; }
+.progress-hero p { margin-bottom: 12px; color: var(--muted-strong); }
+.progress-hero .stat-grid { margin-top: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.level-progress-list { display: grid; gap: 9px; }
+
+.level-progress-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+}
+
+.level-progress-row .level-badge { width: 52px; height: 36px; font-size: 0.78rem; }
+.level-progress-copy strong { display: block; font-size: 0.88rem; }
+.level-progress-copy small { display: block; color: var(--muted); font-size: 0.75rem; }
+.level-progress-value { min-width: 48px; color: var(--text); font-size: 0.88rem; font-weight: 750; text-align: right; font-variant-numeric: tabular-nums; }
+
+.data-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.data-note { margin: 10px 0 0; color: var(--muted); font-size: 0.78rem; }
+
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 9px;
+}
+
+.achievement {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface-2);
+  /* 0.9 mantiene el aspecto atenuado sin bajar el texto pequeño de 4.5:1 en modo claro. */
+  opacity: 0.9;
+}
+
+.achievement.is-unlocked { opacity: 1; border-color: rgba(250, 204, 21, 0.28); background: var(--yellow-bg); }
+.achievement-icon { font-size: 1.25rem; }
+.achievement strong { display: block; font-size: 0.8rem; line-height: 1.25; }
+.achievement small { display: block; color: var(--muted); font-size: 0.7rem; }
+
+/* ---------- 15. Navegación de lección y banner ---------- */
+.lesson-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.lesson-nav .btn { min-width: 120px; }
+
+.lesson-complete-banner {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(52, 211, 153, 0.36);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(300px 120px at 100% 0%, rgba(250, 204, 21, 0.16), transparent 72%),
+    var(--success-bg);
+}
+
+.lesson-complete-banner .banner-icon { font-size: 1.5rem; }
+.lesson-complete-banner h3 { margin-bottom: 1px; font-size: 0.95rem; }
+.lesson-complete-banner p { margin-bottom: 0; color: var(--text-soft); font-size: 0.8rem; }
+.lesson-complete-banner .btn { margin-left: auto; flex: 0 0 auto; }
+
+/* ---------- 16. Utilidades y avisos ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  z-index: 120;
+  max-width: min(92vw, 520px);
+  padding: 11px 17px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+.noscript-note {
+  position: fixed;
+  inset: auto 16px 16px;
+  z-index: 200;
+  padding: 14px;
+  border-radius: var(--radius);
+  background: var(--danger-bg);
+  border: 1px solid var(--danger);
+  color: var(--text);
+  text-align: center;
+}
+
+.notice {
+  padding: 10px 12px;
+  border: 1px solid var(--border-blue);
+  border-radius: 10px;
+  background: var(--info-bg);
+  color: var(--text-soft);
+  font-size: 0.8rem;
+}
+
+/* ---------- 17. Modo enfoque ---------- */
+html[data-focus="true"] .sidebar { display: none; }
+
+html[data-focus="true"] .app-body {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1180px;
+}
+
+html[data-focus="true"] main { max-width: 100%; }
+html[data-focus="true"] .focus-hide { display: none !important; }
+html[data-focus="true"] .focus-toggle { border-color: var(--amber); background: var(--yellow-bg); }
+html[data-focus="true"] .lesson-head { border-color: var(--border-strong); }
